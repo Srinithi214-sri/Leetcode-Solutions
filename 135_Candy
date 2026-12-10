@@ -1,0 +1,24 @@
+class Solution {
+    public int candy(int[] child) {
+        
+        int[] choco=new int[child.length];
+        Arrays.fill(choco,1);
+        for(int i=1;i<child.length;i++){
+            if(child[i]>child[i-1]){
+                choco[i]=choco[i-1]+1;
+            }
+
+        }
+        for(int i=child.length-2;i>=0;i--){
+            if(child[i]>child[i+1]){
+                choco[i]=Math.max(choco[i],choco[i+1]+1);
+            }
+        }
+        int sum=0;
+        for(int x:choco){
+            sum+=x;
+
+        }
+        return sum;
+    }
+}
